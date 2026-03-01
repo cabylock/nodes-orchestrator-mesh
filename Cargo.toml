@@ -1,0 +1,5 @@
+[workspace]
+members = ["crates/common", "crates/gpio", "nodes", "hub", "dashboard"]
+
+
+resolver = "3"
