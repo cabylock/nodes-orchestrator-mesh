@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Home Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>Smart Home Dashboard</h1>
+    </header>
+
+    <div class="container">
+        <div class="section-title">Mesh Networks</div>
+        <div class="mesh-list" id="meshList">
+            <div class="empty-state" id="emptyState">
+                <p>Waiting for mesh networks…</p>
+                <p>Meshes will appear here when hubs or nodes report data via MQTT.</p>
+            </div>
+        </div>
+
+        <div class="log-section">
+            <div class="section-title">Event Log</div>
+            <div class="log-box" id="logBox"></div>
+        </div>
+    </div>
+
+    <!-- ── Chart Modal ────────────────────────────────────────── -->
+    <div class="chart-modal-overlay" id="chartModal">
+        <div class="chart-modal">
+            <div class="chart-modal-header">
+                <span class="chart-modal-title" id="chartNodeName"></span>
+                <button class="chart-modal-close" onclick="closeChartModal()">&times;</button>
+            </div>
+
+            <div class="chart-controls">
+                <div class="chart-tabs" id="chartTabs"></div>
+                <div class="chart-time-range" id="chartTimeRange"></div>
+            </div>
+
+            <div class="chart-container" id="chartContainer">
+                <canvas id="chartCanvas"></canvas>
+                <div class="chart-error" id="chartError" style="display:none"></div>
+                <div class="chart-loading">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+
+            <div class="chart-footer">
+                <span class="chart-count" id="chartCount"></span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chart.js + date adapter from CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+    <script type="module" src="js/app.js"></script>
+</body>
+</html>

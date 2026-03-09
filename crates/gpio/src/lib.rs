@@ -1,36 +1,36 @@
 use common::command::*;
 use common::config::GpioConfig;
+use common::data_sender::DataSender;
 use common::module::*;
 use common::resource::*;
-use esp_idf_hal::delay::FreeRtos;
 use esp_idf_hal::gpio::{AnyIOPin, InputOutput, PinDriver};
+use std::sync::Arc;
 
 pub struct GpioModule {
     config: GpioConfig,
     pin: PinDriver<'static, AnyIOPin, InputOutput>,
+    sender: Arc<dyn DataSender>,
 }
 
 impl GpioModule {
-    pub fn init(config: GpioConfig, resources: GpioResource) -> Self {
+    pub fn init(config: GpioConfig, resources: GpioResource, sender: Arc<dyn DataSender>) -> Self {
         GpioModule {
             config,
             pin: resources.pin,
+            sender,
         }
     }
 }
 
 impl Module for GpioModule {
     fn name(&self) -> &str {
-        return &self.config.name;
+        &self.config.name
     }
 
     fn run(&mut self) {
-        let _ = self.pin.set_high();
-        FreeRtos::delay_ms(100);
-        let _ = self
-            .pin
-            .set_high()
-            .map_err(|e| format!("Failed to set pin high on shutdown: {:?}", e));
+        let level = self.pin.is_high();
+        let state = format!("{{\"state\":{}}}", level);
+        self.sender.send(self.config.name.as_str(), "gpio", &state);
     }
 
     fn shutdown(&mut self) -> Result<()> {
