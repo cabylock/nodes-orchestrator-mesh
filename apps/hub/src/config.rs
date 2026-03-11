@@ -51,3 +51,4 @@ impl ConfigManager {
         let _ = self.nvs.remove(CONFIG_KEY).map_err(|e| e.to_string())?;
         Ok(())
     }
+}

@@ -46,10 +46,18 @@ const HTML_SETUP: &str = r#"
 </html>
 "#;
 
+fn http_config() -> Configuration {
+    let mut cfg = Configuration::default();
+    cfg.stack_size = 10240;
+    cfg.max_open_sockets = 4;
+    cfg.max_resp_headers = 16;
+    cfg
+}
+
 pub fn start_setup_server(
     saved_config: Arc<Mutex<Option<HubConfig>>>,
 ) -> anyhow::Result<EspHttpServer<'static>> {
-    let mut server = EspHttpServer::new(&Configuration::default())?;
+    let mut server = EspHttpServer::new(&http_config())?;
 
     server.fn_handler("/", Method::Get, |request| {
         let mut response = request.into_ok_response()?;
@@ -121,7 +129,7 @@ code{{background:#eee;padding:2px 6px;}} p{{margin:12px 0;}}</style>
 </html>"#
     );
 
-    let mut server = EspHttpServer::new(&Configuration::default())?;
+    let mut server = EspHttpServer::new(&http_config())?;
     server.fn_handler("/", Method::Get, move |request| {
         let mut response = request.into_ok_response()?;
         response.write_all(html.as_bytes())?;

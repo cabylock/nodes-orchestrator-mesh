@@ -28,7 +28,10 @@ run pkg:
 
 # Nạp firmware ESP32 (giữ BOOT + RESET trước khi chạy)
 flash pkg:
-    cd apps/{{pkg}} && cargo espflash flash --monitor
+    cd apps/{{pkg}} && cargo espflash flash --monitor --partition-table partitions.csv
+
+erase pkg:
+    cd apps/{{pkg}} && cargo espflash erase-flash
 
 clean pkg:
    cd apps/{{pkg}} && cargo clean

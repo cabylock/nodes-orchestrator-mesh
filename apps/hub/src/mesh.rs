@@ -31,17 +31,11 @@ pub fn recv_node_data() -> Option<(String, String)> {
             proto: mesh_proto_t_MESH_PROTO_BIN,
             tos: mesh_tos_t_MESH_TOS_P2P,
         };
-        let mut from = mesh_addr_t {
-            addr: [0u8; 6],
-            mlen: 0,
-        };
-        let mut to = mesh_addr_t {
-            addr: [0u8; 6],
-            mlen: 0,
-        };
+        let mut from: mesh_addr_t = std::mem::zeroed();
+        let mut to: mesh_addr_t = std::mem::zeroed();
         let mut flag: i32 = 0;
         let err = esp_mesh_recv_toDS(&mut from, &mut to, &mut data, 0, &mut flag, ptr::null_mut(), 0);
-        if err != esp_err_t_ESP_OK {
+        if err != ESP_OK {
             warn!("esp_mesh_recv failed: {}", err);
             return None;
         }
@@ -89,7 +83,7 @@ pub fn send_to_node(node_id: &str, payload: &str) -> bool {
             tos: mesh_tos_t_MESH_TOS_P2P,
         };
         let err = esp_mesh_send(addr, &data, 0, ptr::null(), 0);
-        err == esp_err_t_ESP_OK
+        err == ESP_OK
     }
 }
 
