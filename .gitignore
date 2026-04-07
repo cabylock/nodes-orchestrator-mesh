@@ -1,0 +1,14 @@
+.pio
+build/
+.vscode/
+*.o
+*.a
+*.d
+*.obj
+*.lib
+*.exe
+*.so
+*.dll
+*.pyc
+sdkconfig
+sdkconfig.old
