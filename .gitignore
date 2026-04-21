@@ -13,5 +13,6 @@ build/
 sdkconfig
 sdkconfig.old
 *.lock
+!bun.lock
 compile_commands.json
 managed_components/

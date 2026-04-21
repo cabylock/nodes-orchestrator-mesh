@@ -28,3 +28,5 @@ clean env="":
 check port :
    esptool -p {{port}} flash_id
 
+run_server:
+   cd web/be && bunx nx serve api
